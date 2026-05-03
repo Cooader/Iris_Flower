@@ -1,23 +1,3 @@
-# import streamlit as st
-# import numpy as np
-# import pickle 
-
-# with open("iris_dataset.pkl",'rb') as f:
-#     model=pickle.load(f)
-
-# st.title("Iris Flower Prediction")
-
-# speal_length = st.slider("sepal length (cm)", 4.0, 8.0)
-# speal_width  = st.slider("sepal width (cm)", 2.0, 4.5)
-# petal_length = st.slider("petal length (cm)", 1.0, 7.0)
-# petal_width  = st.slider("petal width (cm)", 0.1, 2.5)
-
-# if st.button("prediction"):
-#     input_data = np.array([[speal_length, speal_width, petal_length, petal_width]])
-#     prediction =model.predict(input_data)
-#     species= ['setosa', 'Versicolor', 'Verginica']
-#     st.success(f"Predicted Iris Species is: {species[prediction[0]]} ")
-
 import streamlit as st
 import numpy as np
 import pickle
@@ -87,13 +67,21 @@ html, body, [class*="css"] {
     font-family: 'DM Serif Display', serif;
     font-size: 46px;
     line-height: 1.1;
-    color: #f0ece4;
+    color: #86b35d;
     margin: 0 0 16px;
 }
 
 .hero-title em {
     font-style: italic;
-    color: #acd374;
+    color: #86b35d;
+}
+
+.hero-title .word-iris {
+    color: #86b35d;
+}
+
+.hero-title .word-predictor {
+    color: #86b35d;
 }
 
 .hero-desc {
@@ -132,47 +120,42 @@ html, body, [class*="css"] {
     background: #ece8e2;
 }
 
-/* ── Slider overrides ── */
-div[data-testid="stSlider"] > div {
-    padding-top: 4px;
-}
-
-div[data-testid="stSlider"] label {
+/* ── Number Input overrides ── */
+div[data-testid="stNumberInput"] label {
     font-size: 13px !important;
     font-weight: 500 !important;
     color: #4a4035 !important;
     letter-spacing: 0.2px;
 }
 
-div[data-testid="stSlider"] [data-testid="stTickBarMin"],
-div[data-testid="stSlider"] [data-testid="stTickBarMax"] {
-    font-size: 11px;
-    color: #b8b0a6;
-}
-
-div[data-testid="stSlider"] [role="slider"] {
-    background: #2a4a1f !important;
-    border: 3px solid #f0ece4 !important;
-    box-shadow: 0 0 0 1px #2a4a1f !important;
-    width: 20px !important;
-    height: 20px !important;
-}
-
-div[data-testid="stSlider"] [data-testid="stSliderThumbValue"] {
-    background: #2a4a1f !important;
-    color: white !important;
-    font-size: 12px !important;
+div[data-testid="stNumberInput"] input {
+    border: 1.5px solid #e4dfd7 !important;
+    border-radius: 10px !important;
+    background: #faf8f5 !important;
+    font-size: 15px !important;
     font-weight: 600 !important;
-    border-radius: 6px !important;
-    padding: 2px 8px !important;
+    color: #1a1208 !important;
+    padding: 10px 14px !important;
+    transition: border-color 0.2s ease !important;
 }
 
-div[data-testid="stSlider"] > div > div > div:first-child {
-    background: #e8e3dc !important;
+div[data-testid="stNumberInput"] input:focus {
+    border-color: #3d6b2a !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(61,107,42,0.10) !important;
+    outline: none !important;
 }
 
-div[data-testid="stSlider"] > div > div > div:nth-child(2) {
-    background: #3d6b2a !important;
+div[data-testid="stNumberInput"] button {
+    background: #f0ece4 !important;
+    border: 1px solid #e4dfd7 !important;
+    color: #4a4035 !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+}
+
+div[data-testid="stNumberInput"] button:hover {
+    background: #e4dfd7 !important;
 }
 
 /* ── Button ── */
@@ -401,7 +384,7 @@ SPECIES_DATA = {
 st.markdown("""
 <div class="hero-wrap">
     <div class="hero-eyebrow">Botanical Intelligence</div>
-    <h1 class="hero-title">Iris <em>Species</em><br>Predictor</h1>
+    <h1 class="hero-title"><span class="word-iris">Iris</span> <em>Species</em><br><span class="word-predictor">Predictor</span></h1>
     <p class="hero-desc">Enter the measurements of your flower and our model will classify it among three iconic iris species.</p>
     <div class="stat-row">
         <span class="stat-chip"><strong>150</strong> training samples</span>
@@ -420,11 +403,11 @@ st.markdown("""
 
 col1, col2 = st.columns(2)
 with col1:
-    sepal_length = st.slider("Sepal length (cm)", 4.0, 8.0, 5.5, 0.1)
-    petal_length = st.slider("Petal length (cm)", 1.0, 7.0, 4.0, 0.1)
+    sepal_length = st.number_input("Sepal length (cm)  —  4.0 to 8.0", min_value=4.0, max_value=8.0, value=5.5, step=0.1, format="%.1f")
+    petal_length = st.number_input("Petal length (cm)  —  1.0 to 7.0", min_value=1.0, max_value=7.0, value=4.0, step=0.1, format="%.1f")
 with col2:
-    sepal_width  = st.slider("Sepal width (cm)",  2.0, 4.5, 3.0, 0.1)
-    petal_width  = st.slider("Petal width (cm)",  0.1, 2.5, 1.2, 0.1)
+    sepal_width  = st.number_input("Sepal width (cm)  —  2.0 to 4.5",  min_value=2.0, max_value=4.5, value=3.0, step=0.1, format="%.1f")
+    petal_width  = st.number_input("Petal width (cm)  —  0.1 to 2.5",  min_value=0.1, max_value=2.5, value=1.2, step=0.1, format="%.1f")
 
 st.markdown("</div>", unsafe_allow_html=True)
 
